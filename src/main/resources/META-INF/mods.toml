@@ -1,0 +1,45 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="tene11"
+description='''
+Adds PolyglotTooltip's extra-language search to HBM's Nuclear Tech Mod (NTM Continuum) search boxes:
+anvil, recipe selector, ammo press, pneumatic storage access, fluid identifier and turret mob filter.
+'''
+# Client-only: servers do not need this mod.
+displayTest="IGNORE_ALL_VERSION"
+
+# Forge 1.20.1 reads the mixin config from the jar manifest (MixinConfigs), added by the build.
+
+[[dependencies.${mod_id}]]
+    modId="forge"
+    mandatory=true
+    versionRange="${loader_range}"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId="hbm"
+    mandatory=true
+    versionRange="*"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId="polyglottooltip"
+    mandatory=true
+    versionRange="*"
+    ordering="AFTER"
+    side="CLIENT"

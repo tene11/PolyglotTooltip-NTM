@@ -33,14 +33,12 @@ bin/
 .DS_Store
 
 ### Minecraft Modding ###
+# runClient の作業フォルダ（ルートと versions/<node>/run）
 run/
 !**/src/**/run/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
-
-### Dependency jars (do not commit) ###
-libs/*.jar
 
 ### Claude ###
 Claude outputs/

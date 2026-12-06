@@ -14,7 +14,7 @@ import java.util.function.Predicate;
  * 空気圧ストレージ（Pneumatic Storage Access）の検索。
  * NTM が作る絞り込み条件を包んで、追加言語のアイテム名でも一致するようにする。
  */
-@Mixin(GUIPneumoStorageAccess.class)
+@Mixin(value = GUIPneumoStorageAccess.class, remap = false)
 public abstract class GUIPneumoStorageAccessMixin {
 
     @ModifyReturnValue(method = "searchFilter", at = @At("RETURN"))

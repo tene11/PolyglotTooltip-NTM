@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
  * レシピ選択画面（アセンブラー、化学プラントなど共通）の検索。
  * 各機械の画面はこのメソッドでレシピ名と照合しているので、ここ 1 か所で全機械に効く。
  */
-@Mixin(GenericRecipe.class)
+@Mixin(value = GenericRecipe.class, remap = false)
 public abstract class GenericRecipeMixin {
 
     @ModifyReturnValue(method = "matchesSearch", at = @At("RETURN"))
