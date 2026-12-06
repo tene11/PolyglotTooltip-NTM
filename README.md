@@ -1,38 +1,38 @@
-# PolyglotTooltip: NTM
+# PolyglotTooltip: NTM (1.12.2)
 
 **English** | [日本語](#日本語)
 
 An addon that brings [PolyglotTooltip](https://github.com/StarskyXIII/PolyglotTooltip)'s extra-language search
-to the search boxes of [NTM Continuum](https://github.com/Warfactory-Official/NTM-Continuum).
+to the search boxes of [HBM's Nuclear Tech Mod: Community Edition](https://github.com/Warfactory-Official/Hbm-s-Nuclear-Tech-CE).
 Client-side only (not needed on servers).
+
+This is the `1.12.2` branch. Other versions are on other branches:
+
+- `modern`: Minecraft 1.20.1 / 1.21.1 / 26.1.2 (NTM Continuum)
+- `1.12.2`: Minecraft 1.12.2 (NTM Community Edition) — this branch
 
 ## Supported screens
 
 - Anvil (construction recipe search)
-- Recipe selector (every machine that picks a recipe, such as the assembler and chemical plant)
-- Ammo press
-- Pneumatic Storage Access
-- Fluid identifier (fluid selection screen)
-- Turret mob filter
-
-Machines added by [NTM Continuum Space](https://github.com/Warfactory-Official/NTM-Continuum-Space) use the same recipe selector, so they are supported as well.
+- Recipe selector (every machine that picks a recipe, such as the Assembly Machine and Chemical Plant)
+- Ammo Press
+- Fluid Filter Identifier (fluid selection screen)
+- Turret Mob Filter
 
 ## Supported versions
 
-- Minecraft 1.20.1 (Forge / Fabric), 1.21.1 (NeoForge / Fabric), 26.1.2 (NeoForge / Fabric) — the same versions as NTM Continuum
-- Required: NTM Continuum, PolyglotTooltip
+- Minecraft 1.12.2 (Forge 14.23.5.2847+)
+- Required: HBM's NTM: Community Edition, PolyglotTooltip (1.12.2), MixinBooter
 
 ## Building
 
-Dependencies (NTM Continuum, Golem Core, GemRender, PolyglotTooltip) are downloaded automatically from CurseMaven.
+Built with [CleanroomMC TemplateDevEnv](https://github.com/CleanroomMC/TemplateDevEnv) (RetroFuturaGradle). Java 25 is needed to run Gradle.
+Dependencies are downloaded automatically from CurseMaven; their CurseForge file IDs are set in `gradle.properties` (`deps_*`).
 
-The source is shared by every version with [Stonecutter](https://stonecutter.kikugie.dev/).
+1. Run `gradlew build`
+2. The jar is created in `build/libs`
 
-1. Run `gradlew chiseledBuild` to build every version (or `gradlew :1.20.1-forge:build` for one)
-2. The jars are created in `versions/<version>/build/libs`
-
-To test in a development environment, `gradlew :<version>:runClient` (for example `:1.21.1-neoforge:runClient`) starts the game with all dependencies.
-CurseForge file IDs of the dependencies are set per version in `versions/<version>/gradle.properties`.
+`gradlew runClient` starts the game with all dependencies. NTM CE is a coremod jar, so it is copied to `run/mods` instead of being put on the classpath.
 
 ## License
 
@@ -43,36 +43,36 @@ MIT
 ## 日本語
 
 [PolyglotTooltip](https://github.com/StarskyXIII/PolyglotTooltip) の追加言語での検索を、
-[NTM Continuum](https://github.com/Warfactory-Official/NTM-Continuum) の検索欄でも使えるようにするアドオンです。
+[HBM's Nuclear Tech Mod: Community Edition](https://github.com/Warfactory-Official/Hbm-s-Nuclear-Tech-CE) の検索欄でも使えるようにするアドオンです。
 クライアント専用（サーバーには不要）。
+
+これは `1.12.2` ブランチです。ほかのバージョンは別のブランチにあります。
+
+- `modern`: Minecraft 1.20.1 / 1.21.1 / 26.1.2（NTM Continuum）
+- `1.12.2`: Minecraft 1.12.2（NTM Community Edition）— このブランチ
 
 ### 対応している画面
 
-- 金床（建造レシピの検索）
-- レシピ選択画面（アセンブラー、化学プラントなどレシピを選ぶ機械すべて）
-- 弾薬プレス
-- 空気圧ストレージ（Pneumatic Storage Access）
-- 液体識別子の液体選択画面
-- タレットのモブフィルター
-
-[NTM Continuum Space](https://github.com/Warfactory-Official/NTM-Continuum-Space) で追加される機械も、同じレシピ選択画面を使うので対応しています。
+- 加工用金床（建造レシピの検索）
+- レシピ選択画面（組立装置、化学プラントなどレシピを選ぶ機械すべて）
+- 弾薬作業台
+- 流体識別ツールの液体選択画面
+- タレットモブフィルター
 
 ### 対応バージョン
 
-- Minecraft 1.20.1（Forge / Fabric）、1.21.1（NeoForge / Fabric）、26.1.2（NeoForge / Fabric）。NTM Continuum と同じ範囲です
-- 前提mod：NTM Continuum、PolyglotTooltip
+- Minecraft 1.12.2（Forge 14.23.5.2847 以降）
+- 前提mod：HBM's NTM: Community Edition、PolyglotTooltip（1.12.2 版）、MixinBooter
 
 ### ビルド方法
 
-依存 mod（NTM Continuum、Golem Core、GemRender、PolyglotTooltip）は CurseMaven から自動で取得します。
+[CleanroomMC TemplateDevEnv](https://github.com/CleanroomMC/TemplateDevEnv)（RetroFuturaGradle）を使っています。Gradle の実行には Java 25 が必要です。
+依存 mod は CurseMaven から自動で取得します。CurseForge のファイル ID は `gradle.properties` の `deps_*` で指定します。
 
-ソースは [Stonecutter](https://stonecutter.kikugie.dev/) で全バージョン共通です。
+1. `gradlew build` を実行する
+2. `build/libs` に jar ができる
 
-1. `gradlew chiseledBuild` で全バージョンをビルドする（1 つだけなら `gradlew :1.20.1-forge:build` など）
-2. `versions/<バージョン>/build/libs` に jar ができる
-
-開発環境で試すときは `gradlew :<バージョン>:runClient`（例: `:1.21.1-neoforge:runClient`）で、依存 mod ごと起動できます。
-依存 mod の CurseForge ファイル ID は `versions/<バージョン>/gradle.properties` で指定します。
+`gradlew runClient` で依存 mod ごと起動できます。NTM CE はコアmod の jar なので、クラスパスではなく `run/mods` にコピーして読み込ませます。
 
 ### ライセンス
 

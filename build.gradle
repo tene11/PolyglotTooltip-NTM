@@ -2,19 +2,13 @@
  * It is advised that you do not edit anything in the build.gradle; unless you are sure of what you are doing
  */
 import com.gtnewhorizons.retrofuturagradle.mcp.InjectTagsTask
-import net.darkhax.curseforgegradle.TaskPublishCurseForge
-import org.jetbrains.changelog.Changelog
 import org.jetbrains.gradle.ext.Gradle
 
 plugins {
     id 'java'
     id 'java-library'
-    id 'maven-publish'
     id 'org.jetbrains.gradle.plugin.idea-ext' version '1.4.1'
     id 'com.gtnewhorizons.retrofuturagradle' version '2.0.2'
-    id 'net.darkhax.curseforgegradle' version '1.2.+' apply false
-    id 'com.modrinth.minotaur' version '2.+' apply false
-    id 'org.jetbrains.changelog' version '2.5.0'
     id 'com.gradleup.shadow' version '9.4.+'
 }
 
@@ -43,7 +37,6 @@ setDefaultProperty 'minecraft_username', true, 'Developer'
 setDefaultProperty 'extra_jvm_args', false, ''
 setDefaultProperty 'extra_tweak_classes', false, ''
 setDefaultProperty 'change_minecraft_sources', false, false
-setDefaultProperty 'publish_to_curseforge', true, false
 setDefaultProperty 'mixin_connector_class', false, ''
 
 version = propertyString('mod_version')
@@ -282,19 +275,6 @@ test {
     }
 }
 
-String parserChangelog() {
-    if (!file('CHANGELOG.md').exists()) {
-        throw new GradleException('publish_with_changelog is true, but CHANGELOG.md does not exist in the workspace!')
-    }
-    String parsedChangelog = changelog.renderItem(
-            changelog.get(propertyString('mod_version')).withHeader(false).withEmptySections(false),
-            Changelog.OutputType.MARKDOWN)
-    if (parsedChangelog.isEmpty()) {
-        throw new GradleException('publish_with_changelog is true, but the changelog for the latest version is empty!')
-    }
-    return parsedChangelog
-}
-
 tasks.register('generateMixinJson') {
     group 'cleanroom helpers'
     def missingConfig = propertyStringList('mixin_configs').findAll(config -> !file("src/main/resources/${config}").exists())
@@ -366,14 +346,4 @@ idea.project.settings {
     }
 }
 
-if (propertyBool('publish_to_curseforge')) {
-    assertProperty 'curseforge_project_id'
-    apply plugin: 'net.darkhax.curseforgegradle'
-    tasks.register('curseforge', TaskPublishCurseForge) {
-        group 'publishing'
-        description "Uploads CurseForge project ${propertyString('curseforge_project_id')}"
-    }
-}
-
-apply from: 'gradle/scripts/publishing.gradle'
 apply from: 'gradle/scripts/extra.gradle'

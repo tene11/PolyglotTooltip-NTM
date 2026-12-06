@@ -4,7 +4,7 @@ import com.hbm.inventory.gui.GUIMachineAmmoPress;
 import com.hbm.inventory.recipes.AmmoPressRecipes.AmmoPressRecipe;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.tene11.polyglottooltipntm.NtmSearchHelper;
+import com.tene11.polyglottooltipntm.LegacyNtmSearchHelper;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -13,13 +13,12 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class GUIMachineAmmoPressMixin {
 
     @ModifyExpressionValue(
-            method = "filter",
-            at = @At(value = "INVOKE",
-                    target = "Ldev/golem/core/gui/TextSearch;contains(Ljava/lang/String;Ljava/lang/String;)Z")
+            method = "search",
+            at = @At(value = "INVOKE", target = "Ljava/lang/String;contains(Ljava/lang/CharSequence;)Z")
     )
     private boolean ptntm$matchSecondaryNames(boolean original,
                                               @Local AmmoPressRecipe recipe,
                                               @Local(argsOnly = true) String term) {
-        return original || NtmSearchHelper.matches(term, NtmSearchHelper.itemNames(recipe.output));
+        return original || LegacyNtmSearchHelper.matches(term, LegacyNtmSearchHelper.itemNames(recipe.output));
     }
 }

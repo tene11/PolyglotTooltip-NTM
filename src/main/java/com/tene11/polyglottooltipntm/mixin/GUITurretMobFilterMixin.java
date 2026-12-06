@@ -1,66 +1,41 @@
 package com.tene11.polyglottooltipntm.mixin;
 
 import com.hbm.inventory.gui.GUITurretMobFilter;
-import com.tene11.polyglottooltipntm.NtmSearchHelper;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.EntityType;
-import org.spongepowered.asm.mixin.Final;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.sugar.Local;
+import com.tene11.polyglottooltipntm.LegacyNtmSearchHelper;
+import net.minecraft.client.gui.GuiTextField;
+import net.minecraft.entity.EntityList;
+import net.minecraft.util.ResourceLocation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 /**
- * タレットのモブフィルターの検索。NTM が絞り込んだあとで、追加言語のモブ名で一致したものを足し、
- * 元の並び順（ID 順）に並べ直す。
+ * タレットのモブフィルターの検索。NTM は updateMobList の stream の filter（ラムダ）で
+ * モブ ID とモブ名を照合しているので、その判定結果に追加言語のモブ名での判定を足す。
  */
 @Mixin(value = GUITurretMobFilter.class, remap = false)
 public abstract class GUITurretMobFilterMixin {
 
     @Shadow
-    @Final
-    private List<String> mobList;
+    private GuiTextField mobSearchField;
 
     @Shadow
-    @Final
-    private List<String> filteredMobList;
+    private String getMobName(String id) {
+        throw new AssertionError();
+    }
 
-    @Shadow
-    @Final
-    private Map<String, EntityType<?>> entityTypes;
-
-    @Inject(method = "updateMobList", at = @At("TAIL"))
-    private void ptntm$addSecondaryMatches(String value, CallbackInfo ci) {
-        if (value == null || value.isEmpty()) {
-            return;
+    @ModifyReturnValue(method = "lambda$updateMobList$0", at = @At("RETURN"))
+    private boolean ptntm$matchSecondaryNames(boolean original, @Local(argsOnly = true) String id) {
+        if (original) {
+            return true;
         }
-        Set<String> matched = new HashSet<>(filteredMobList);
-        boolean added = false;
-        for (String id : mobList) {
-            if (matched.contains(id)) {
-                continue;
-            }
-            EntityType<?> type = entityTypes.get(id);
-            if (type != null && NtmSearchHelper.matches(value,
-                    NtmSearchHelper.componentNames(Component.translatable(type.getDescriptionId())))) {
-                matched.add(id);
-                added = true;
-            }
+        String key = EntityList.getTranslationName(new ResourceLocation(id));
+        if (key == null) {
+            return false;
         }
-        if (!added) {
-            return;
-        }
-        filteredMobList.clear();
-        for (String id : mobList) {
-            if (matched.contains(id)) {
-                filteredMobList.add(id);
-            }
-        }
+        return LegacyNtmSearchHelper.matches(mobSearchField.getText(),
+                LegacyNtmSearchHelper.keyedNames(getMobName(id), "entity." + key + ".name"));
     }
 }

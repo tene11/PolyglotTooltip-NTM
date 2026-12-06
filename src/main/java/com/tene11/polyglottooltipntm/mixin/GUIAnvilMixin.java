@@ -6,8 +6,8 @@ import com.hbm.inventory.recipes.anvil.AnvilRecipes.AnvilConstructionRecipe;
 import com.hbm.inventory.recipes.anvil.AnvilRecipes.AnvilOutput;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.tene11.polyglottooltipntm.NtmSearchHelper;
-import net.minecraft.world.item.ItemStack;
+import com.tene11.polyglottooltipntm.LegacyNtmSearchHelper;
+import net.minecraft.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -26,12 +26,12 @@ public abstract class GUIAnvilMixin {
                                                  @Local(argsOnly = true) AnvilConstructionRecipe recipe) {
         List<String> names = new ArrayList<>(original);
         for (AStack input : recipe.input) {
-            for (ItemStack variant : input.getDisplayStacks()) {
-                names.addAll(NtmSearchHelper.itemNames(variant));
+            for (ItemStack variant : input.getStackList()) {
+                names.addAll(LegacyNtmSearchHelper.itemNames(variant));
             }
         }
         for (AnvilOutput output : recipe.output) {
-            names.addAll(NtmSearchHelper.itemNames(output.stack));
+            names.addAll(LegacyNtmSearchHelper.itemNames(output.stack));
         }
         return names;
     }

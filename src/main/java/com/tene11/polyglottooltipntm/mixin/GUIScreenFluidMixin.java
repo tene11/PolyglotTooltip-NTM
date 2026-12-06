@@ -4,8 +4,8 @@ import com.hbm.inventory.fluid.FluidType;
 import com.hbm.inventory.gui.GUIScreenFluid;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.tene11.polyglottooltipntm.NtmSearchHelper;
-import net.minecraft.client.gui.components.EditBox;
+import com.tene11.polyglottooltipntm.LegacyNtmSearchHelper;
+import net.minecraft.client.gui.GuiTextField;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,15 +15,14 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class GUIScreenFluidMixin {
 
     @Shadow
-    private EditBox search;
+    private GuiTextField search;
 
     @ModifyExpressionValue(
             method = "updateSearch",
-            at = @At(value = "INVOKE",
-                    target = "Ldev/golem/core/gui/TextSearch;contains(Ljava/lang/String;Ljava/lang/String;)Z")
+            at = @At(value = "INVOKE", target = "Ljava/lang/String;contains(Ljava/lang/CharSequence;)Z")
     )
     private boolean ptntm$matchSecondaryNames(boolean original, @Local FluidType type) {
-        return original || NtmSearchHelper.matches(search.getValue(),
-                NtmSearchHelper.componentNames(type.getDisplayName()));
+        return original || LegacyNtmSearchHelper.matches(search.getText(),
+                LegacyNtmSearchHelper.keyedNames(type.getLocalizedName(), type.getTranslationKey()));
     }
 }
