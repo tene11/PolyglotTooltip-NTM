@@ -1,0 +1,11 @@
+/*
+ * Dependencies (CurseMaven).
+ *  - HBM's Nuclear Tech Mod (original, 1.7.10): project 235439, file 8048097 (1.0.27X5687)
+ *  - PolyglotTooltip (1.7.10): project 1485078, file 7971504 (1.7.10-1.0.0)
+ * Both are obfuscated release jars, so they are deobfuscated with rfg.deobf and
+ * used for compiling and for runClient, but are not published as dependencies.
+ */
+dependencies {
+    devOnlyNonPublishable(rfg.deobf("curse.maven:hbms-nuclear-tech-mod-235439:8048097"))
+    devOnlyNonPublishable(rfg.deobf("curse.maven:polyglottooltip-1485078:7971504"))
+}

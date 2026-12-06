@@ -1,0 +1,21 @@
+{
+	"modListVersion": 2,
+	"modList": [{
+		"modid": "${modId}",
+		"name": "${modName}",
+		"description": "PolyglotTooltip addon: multilingual search for HBM's Nuclear Tech Mod screens.",
+		"version": "${modVersion}",
+		"mcversion": "${minecraftVersion}",
+		"url": "https://github.com/tene11/PolyglotTooltip-NTM",
+		"updateUrl": "",
+		"authorList": ["tene11"],
+		"credits": "",
+		"logoFile": "",
+		"screenshots": [],
+		"parent": "",
+		"requiredMods": ["hbm", "polyglottooltip"],
+		"dependencies": ["hbm", "polyglottooltip"],
+		"dependants": [],
+		"useDependencyInformation": false
+	}]
+}
