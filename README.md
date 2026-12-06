@@ -8,7 +8,7 @@ Client-side only (not needed on servers).
 
 This is the `1.12.2` branch. Other versions are on other branches:
 
-- `modern`: Minecraft 1.20.1 / 1.21.1 / 26.1.2 (NTM Continuum)
+- `main`: Minecraft 1.20.1 / 1.21.1 / 26.1.2 (NTM Continuum)
 - `1.12.2`: Minecraft 1.12.2 (NTM Community Edition) — this branch
 
 ## Supported screens
@@ -49,7 +49,7 @@ MIT
 
 これは `1.12.2` ブランチです。ほかのバージョンは別のブランチにあります。
 
-- `modern`: Minecraft 1.20.1 / 1.21.1 / 26.1.2（NTM Continuum）
+- `main`: Minecraft 1.20.1 / 1.21.1 / 26.1.2（NTM Continuum）
 - `1.12.2`: Minecraft 1.12.2（NTM Community Edition）— このブランチ
 
 ### 対応している画面
