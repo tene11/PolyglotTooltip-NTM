@@ -6,9 +6,9 @@ An addon that brings [PolyglotTooltip](https://github.com/StarskyXIII/PolyglotTo
 to the search boxes of [NTM Continuum](https://github.com/Warfactory-Official/NTM-Continuum).
 Client-side only (not needed on servers).
 
-This is the `modern` branch. Other versions are on other branches:
+This is the `main` branch. Other versions are on other branches:
 
-- `modern`: Minecraft 1.20.1 / 1.21.1 / 26.1.2 (NTM Continuum) — this branch
+- `main`: Minecraft 1.20.1 / 1.21.1 / 26.1.2 (NTM Continuum) — this branch
 - `1.12.2`: Minecraft 1.12.2 (HBM's NTM: Community Edition)
 
 ## Supported screens
@@ -51,9 +51,9 @@ MIT
 [NTM Continuum](https://github.com/Warfactory-Official/NTM-Continuum) の検索欄でも使えるようにするアドオンです。
 クライアント専用（サーバーには不要）。
 
-これは `modern` ブランチです。ほかのバージョンは別のブランチにあります。
+これは `main` ブランチです。ほかのバージョンは別のブランチにあります。
 
-- `modern`: Minecraft 1.20.1 / 1.21.1 / 26.1.2（NTM Continuum）— このブランチ
+- `main`: Minecraft 1.20.1 / 1.21.1 / 26.1.2（NTM Continuum）— このブランチ
 - `1.12.2`: Minecraft 1.12.2（HBM's NTM: Community Edition）
 
 ### 対応している画面
