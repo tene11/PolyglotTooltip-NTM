@@ -30,6 +30,11 @@ repositories {
         forRepository { maven("https://cursemaven.com") { name = "CurseMaven" } }
         filter { includeGroup("curse.maven") }
     }
+    // GemRender の前提 Flywheel（開発実行時のみ）
+    maven("https://maven.createmod.net") {
+        name = "CreateMod"
+        content { includeGroup("dev.engine-room.flywheel") }
+    }
 }
 
 dependencies {
@@ -56,6 +61,7 @@ dependencies {
         modRuntime("curse.maven:golem-core-1719361:$it")
     }
     propOrNull("deps.gemrender")?.let { modRuntime("curse.maven:gemrender-1735539:$it") }
+    propOrNull("deps.gemrender_flywheel")?.let { modRuntime("dev.engine-room.flywheel:flywheel-fabric-$mcVersion:$it") }
 }
 
 sourceSets.main {
