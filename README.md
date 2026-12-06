@@ -16,6 +16,7 @@ This is the `1.12.2` branch. Other versions are on other branches:
 - Anvil (construction recipe search)
 - Recipe selector (every machine that picks a recipe, such as the Assembly Machine and Chemical Plant)
 - Ammo Press
+- Pneumatic Storage Network - Access Terminal (singleplayer / LAN host only: the search runs on the server side in 1.12.2)
 - Fluid Filter Identifier (fluid selection screen)
 - Turret Mob Filter
 
@@ -56,6 +57,7 @@ MIT
 - 加工用金床（建造レシピの検索）
 - レシピ選択画面（組立装置、化学プラントなどレシピを選ぶ機械すべて）
 - 弾薬作業台
+- 空気圧倉庫ネットワーク - アクセスターミナル（シングルプレイ / LAN のホストのみ。1.12.2 では検索がサーバー側で行われるため）
 - 流体識別ツールの液体選択画面
 - タレットモブフィルター
 

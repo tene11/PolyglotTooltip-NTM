@@ -11,7 +11,8 @@
     "GenericRecipeMixin",
     "GUIMachineAmmoPressMixin",
     "GUIScreenFluidMixin",
-    "GUITurretMobFilterMixin"
+    "GUITurretMobFilterMixin",
+    "PneumoStorageAccessInventoryMixin"
   ],
   "injectors": {
     "defaultRequire": 0
