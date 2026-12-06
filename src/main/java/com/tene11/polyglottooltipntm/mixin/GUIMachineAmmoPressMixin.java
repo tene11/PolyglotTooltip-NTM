@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 /** 弾薬プレスの検索。完成品の名前の判定結果に、追加言語の名前での判定を足す。 */
-@Mixin(GUIMachineAmmoPress.class)
+@Mixin(value = GUIMachineAmmoPress.class, remap = false)
 public abstract class GUIMachineAmmoPressMixin {
 
     @ModifyExpressionValue(

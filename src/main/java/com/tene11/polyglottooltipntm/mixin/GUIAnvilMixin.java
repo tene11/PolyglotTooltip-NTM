@@ -18,7 +18,7 @@ import java.util.List;
  * 金床（建造）の検索。NTM は素材と完成品の名前を小文字のリストにして検索語と照合するので、
  * そのリストに追加言語の名前を足す。照合そのものは NTM に任せる。
  */
-@Mixin(GUIAnvil.class)
+@Mixin(value = GUIAnvil.class, remap = false)
 public abstract class GUIAnvilMixin {
 
     @ModifyReturnValue(method = "recipeToSearchList", at = @At("RETURN"))

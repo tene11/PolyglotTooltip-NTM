@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
 /** 液体識別子の液体選択画面の検索。液体名の判定結果に、追加言語の液体名での判定を足す。 */
-@Mixin(GUIScreenFluid.class)
+@Mixin(value = GUIScreenFluid.class, remap = false)
 public abstract class GUIScreenFluidMixin {
 
     @Shadow

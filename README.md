@@ -19,17 +19,20 @@ Machines added by [NTM Continuum Space](https://github.com/Warfactory-Official/N
 
 ## Supported versions
 
-- Minecraft 1.21.1 / NeoForge (more versions planned)
+- Minecraft 1.20.1 (Forge / Fabric), 1.21.1 (NeoForge / Fabric), 26.1.2 (NeoForge / Fabric) — the same versions as NTM Continuum
 - Required: NTM Continuum, PolyglotTooltip
 
 ## Building
 
 Dependencies (NTM Continuum, Golem Core, GemRender, PolyglotTooltip) are downloaded automatically from CurseMaven.
 
-1. Run `gradlew build`
-2. The jar `polyglottooltip_ntm-neoforge-1.21.1-<version>.jar` is created in `build/libs`
+The source is shared by every version with [Stonecutter](https://stonecutter.kikugie.dev/).
 
-To test in a development environment, `gradlew runClient` starts the game with all dependencies.
+1. Run `gradlew chiseledBuild` to build every version (or `gradlew :1.20.1-forge:build` for one)
+2. The jars are created in `versions/<version>/build/libs`
+
+To test in a development environment, `gradlew :<version>:runClient` (for example `:1.21.1-neoforge:runClient`) starts the game with all dependencies.
+CurseForge file IDs of the dependencies are set per version in `versions/<version>/gradle.properties`.
 
 ## License
 
@@ -56,17 +59,20 @@ MIT
 
 ### 対応バージョン
 
-- Minecraft 1.21.1 / NeoForge（他バージョンも対応予定）
+- Minecraft 1.20.1（Forge / Fabric）、1.21.1（NeoForge / Fabric）、26.1.2（NeoForge / Fabric）。NTM Continuum と同じ範囲です
 - 前提mod：NTM Continuum、PolyglotTooltip
 
 ### ビルド方法
 
 依存 mod（NTM Continuum、Golem Core、GemRender、PolyglotTooltip）は CurseMaven から自動で取得します。
 
-1. `gradlew build` を実行する
-2. `build/libs` に `polyglottooltip_ntm-neoforge-1.21.1-<バージョン>.jar` ができる
+ソースは [Stonecutter](https://stonecutter.kikugie.dev/) で全バージョン共通です。
 
-開発環境で試すときは `gradlew runClient` で、依存 mod ごと起動できます。
+1. `gradlew chiseledBuild` で全バージョンをビルドする（1 つだけなら `gradlew :1.20.1-forge:build` など）
+2. `versions/<バージョン>/build/libs` に jar ができる
+
+開発環境で試すときは `gradlew :<バージョン>:runClient`（例: `:1.21.1-neoforge:runClient`）で、依存 mod ごと起動できます。
+依存 mod の CurseForge ファイル ID は `versions/<バージョン>/gradle.properties` で指定します。
 
 ### ライセンス
 

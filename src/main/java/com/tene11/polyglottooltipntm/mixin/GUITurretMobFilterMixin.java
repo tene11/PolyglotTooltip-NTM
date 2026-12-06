@@ -20,7 +20,7 @@ import java.util.Set;
  * タレットのモブフィルターの検索。NTM が絞り込んだあとで、追加言語のモブ名で一致したものを足し、
  * 元の並び順（ID 順）に並べ直す。
  */
-@Mixin(GUITurretMobFilter.class)
+@Mixin(value = GUITurretMobFilter.class, remap = false)
 public abstract class GUITurretMobFilterMixin {
 
     @Shadow
