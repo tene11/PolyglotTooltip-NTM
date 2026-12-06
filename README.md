@@ -10,7 +10,7 @@ This is the `1.7.10` branch. Other versions are on other branches:
 
 - `main`: Minecraft 1.20.1 / 1.21.1 / 26.1.2 (NTM Continuum)
 - `1.12.2`: Minecraft 1.12.2 (NTM Community Edition)
-- `1.7.10`: Minecraft 1.7.10 (original NTM) — this branch
+- `1.7.10`: Minecraft 1.7.10 (original HBM's Nuclear Tech Mod) — this branch
 
 ## Supported screens
 
@@ -50,7 +50,7 @@ MIT
 
 - `main`: Minecraft 1.20.1 / 1.21.1 / 26.1.2（NTM Continuum）
 - `1.12.2`: Minecraft 1.12.2（NTM Community Edition）
-- `1.7.10`: Minecraft 1.7.10（本家 NTM）— このブランチ
+- `1.7.10`: Minecraft 1.7.10（本家 HBM's Nuclear Tech Mod）— このブランチ
 
 ### 対応している画面
 
