@@ -29,6 +29,10 @@ repositories {
 }
 
 configurations {
+    // run/mods に置いて読み込ませる mod（開発実行時のみ）
+    runMods {
+        transitive = false
+    }
     shade
     implementation.extendsFrom shade
 }
@@ -40,8 +44,10 @@ dependencies {
     runtimeOnly 'com.cleanroommc:osxnarratorblocker:1.0'
 
     // HBM's Nuclear Tech Mod: Community Edition 2.6.1.0
+    // NTM CE は ForceLoadAsMod のコアmod jar で、クラスパスに置くと mod として読み込まれないので、
+    // 開発実行時は run/mods にコピーして読み込ませる（下の copyRunMods）。
     compileOnly rfg.deobf("curse.maven:hbm-ntm-ce-1312314:${propertyString('deps_ntm_ce')}")
-    runtimeOnly rfg.deobf("curse.maven:hbm-ntm-ce-1312314:${propertyString('deps_ntm_ce')}")
+    runMods rfg.deobf("curse.maven:hbm-ntm-ce-1312314:${propertyString('deps_ntm_ce')}")
     // PolyglotTooltip 2.2 [1.12.2-forge]
     compileOnly rfg.deobf("curse.maven:polyglottooltip-1485078:${propertyString('deps_polyglottooltip')}")
     runtimeOnly rfg.deobf("curse.maven:polyglottooltip-1485078:${propertyString('deps_polyglottooltip')}")
@@ -65,4 +71,13 @@ tasks.shadowJar {
     enabled = !project.configurations.shade.dependencies.empty
     archiveClassifier = 'uberdev'
     configurations = [ project.configurations.shade ]
+}
+
+// runMods の jar を run/mods に置く（他のファイルは消さない）
+def copyRunMods = tasks.register('copyRunMods', Copy) {
+    from configurations.runMods
+    into file('run/mods')
+}
+tasks.matching { it.name == 'runClient' }.configureEach {
+    dependsOn copyRunMods
 }
