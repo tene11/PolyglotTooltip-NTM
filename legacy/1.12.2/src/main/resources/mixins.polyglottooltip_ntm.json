@@ -1,0 +1,13 @@
+{
+  "package": "com.tene11.polyglottooltipntm.mixin",
+  "required": true,
+  "refmap": "mixins.polyglottooltip_ntm.refmap.json",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8.5",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
