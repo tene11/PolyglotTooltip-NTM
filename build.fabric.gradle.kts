@@ -61,7 +61,7 @@ dependencies {
 sourceSets.main {
     // Fabric ではエントリーポイントが要らない（Mixin は fabric.mod.json から読まれる）。
     java.exclude("com/tene11/polyglottooltipntm/PolyglotTooltipNtm.java")
-    resources.exclude("META-INF/mods.toml", "META-INF/neoforge.mods.toml")
+    resources.exclude("META-INF/mods.toml", "META-INF/neoforge.mods.toml", "pack.mcmeta")
 }
 
 tasks {

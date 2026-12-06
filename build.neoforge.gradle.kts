@@ -63,7 +63,7 @@ dependencies {
 configurations.runtimeClasspath { extendsFrom(localRuntime) }
 
 sourceSets.main {
-    resources.exclude("fabric.mod.json", "META-INF/mods.toml")
+    resources.exclude("fabric.mod.json", "META-INF/mods.toml", "pack.mcmeta")
 }
 
 tasks {
