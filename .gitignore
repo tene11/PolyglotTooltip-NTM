@@ -44,3 +44,6 @@ libs/*.jar
 
 ### Claude ###
 Claude outputs/
+
+### Stonecutter runClient (versions/<node>/runs) ###
+runs/
