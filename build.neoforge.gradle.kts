@@ -23,7 +23,7 @@ neoForge {
     runs {
         register("client") {
             client()
-            gameDirectory = file("runs/client")
+            gameDirectory = file("run")
         }
     }
     mods {

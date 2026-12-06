@@ -6,14 +6,19 @@ An addon that brings [PolyglotTooltip](https://github.com/StarskyXIII/PolyglotTo
 to the search boxes of [NTM Continuum](https://github.com/Warfactory-Official/NTM-Continuum).
 Client-side only (not needed on servers).
 
+This is the `modern` branch. Other versions are on other branches:
+
+- `modern`: Minecraft 1.20.1 / 1.21.1 / 26.1.2 (NTM Continuum) — this branch
+- `1.12.2`: Minecraft 1.12.2 (HBM's NTM: Community Edition)
+
 ## Supported screens
 
 - Anvil (construction recipe search)
-- Recipe selector (every machine that picks a recipe, such as the assembler and chemical plant)
-- Ammo press
-- Pneumatic Storage Access
-- Fluid identifier (fluid selection screen)
-- Turret mob filter
+- Recipe selector (every machine that picks a recipe, such as the Assembly Machine and Chemical Plant)
+- Ammo Press
+- Pneumatic Storage Network - Access Terminal
+- Fluid Filter Identifier (fluid selection screen)
+- Turret Mob Filter
 
 Machines added by [NTM Continuum Space](https://github.com/Warfactory-Official/NTM-Continuum-Space) use the same recipe selector, so they are supported as well.
 
@@ -46,14 +51,19 @@ MIT
 [NTM Continuum](https://github.com/Warfactory-Official/NTM-Continuum) の検索欄でも使えるようにするアドオンです。
 クライアント専用（サーバーには不要）。
 
+これは `modern` ブランチです。ほかのバージョンは別のブランチにあります。
+
+- `modern`: Minecraft 1.20.1 / 1.21.1 / 26.1.2（NTM Continuum）— このブランチ
+- `1.12.2`: Minecraft 1.12.2（HBM's NTM: Community Edition）
+
 ### 対応している画面
 
-- 金床（建造レシピの検索）
-- レシピ選択画面（アセンブラー、化学プラントなどレシピを選ぶ機械すべて）
-- 弾薬プレス
-- 空気圧ストレージ（Pneumatic Storage Access）
-- 液体識別子の液体選択画面
-- タレットのモブフィルター
+- 加工用金床（建造レシピの検索）
+- レシピ選択画面（組立装置、化学プラントなどレシピを選ぶ機械すべて）
+- 弾薬作業台
+- 空気圧倉庫ネットワーク - アクセスターミナル（Pneumatic Storage Network - Access Terminal）
+- 流体識別ツールの液体選択画面
+- タレットモブフィルター
 
 [NTM Continuum Space](https://github.com/Warfactory-Official/NTM-Continuum-Space) で追加される機械も、同じレシピ選択画面を使うので対応しています。
 
