@@ -6,18 +6,23 @@ An addon that brings [PolyglotTooltip](https://github.com/StarskyXIII/PolyglotTo
 to the search boxes of [HBM's Nuclear Tech Mod](https://github.com/HbmMods/Hbm-s-Nuclear-Tech-GIT) (the original 1.7.10 version).
 Client-side only (not needed on servers).
 
-**Work in progress:** this branch has the project setup only. The search screens are not supported yet.
-
 This is the `1.7.10` branch. Other versions are on other branches:
 
 - `main`: Minecraft 1.20.1 / 1.21.1 / 26.1.2 (NTM Continuum)
 - `1.12.2`: Minecraft 1.12.2 (NTM Community Edition)
 - `1.7.10`: Minecraft 1.7.10 (original NTM) — this branch
 
+## Supported screens
+
+- Anvil (construction recipe search)
+- Recipe selector (every machine that picks a recipe, such as the Assembly Machine and Chemical Plant)
+- Ammo Press
+- Fluid Identifier (fluid selection screen)
+
 ## Supported versions
 
 - Minecraft 1.7.10 (Forge 10.13.4.1614)
-- Required: HBM's Nuclear Tech Mod, PolyglotTooltip (1.7.10), UniMixins
+- Required: HBM's Nuclear Tech Mod, PolyglotTooltip (1.7.10), UniMixins, NotEnoughItems (GTNH version, needed by PolyglotTooltip)
 
 ## Building
 
@@ -41,18 +46,23 @@ MIT
 [HBM's Nuclear Tech Mod](https://github.com/HbmMods/Hbm-s-Nuclear-Tech-GIT)（1.7.10 の本家版）の検索欄でも使えるようにするアドオンです。
 クライアント専用（サーバーには不要）。
 
-**開発中：** このブランチはまだプロジェクトの土台だけで、検索画面には対応していません。
-
 これは `1.7.10` ブランチです。ほかのバージョンは別のブランチにあります。
 
 - `main`: Minecraft 1.20.1 / 1.21.1 / 26.1.2（NTM Continuum）
 - `1.12.2`: Minecraft 1.12.2（NTM Community Edition）
 - `1.7.10`: Minecraft 1.7.10（本家 NTM）— このブランチ
 
+### 対応している画面
+
+- 加工用金床（建造レシピの検索）
+- レシピ選択画面（組立装置、化学プラントなどレシピを選ぶ機械すべて）
+- 弾薬作業台
+- 流体識別ツールの液体選択画面
+
 ### 対応バージョン
 
 - Minecraft 1.7.10（Forge 10.13.4.1614）
-- 前提mod：HBM's Nuclear Tech Mod、PolyglotTooltip（1.7.10 版）、UniMixins
+- 前提mod：HBM's Nuclear Tech Mod、PolyglotTooltip（1.7.10 版）、UniMixins、NotEnoughItems（GTNH 版。PolyglotTooltip が必要とする）
 
 ### ビルド方法
 

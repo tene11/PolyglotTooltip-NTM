@@ -4,8 +4,14 @@
  *  - PolyglotTooltip (1.7.10): project 1485078, file 7971504 (1.7.10-1.0.0)
  * Both are obfuscated release jars, so they are deobfuscated with rfg.deobf and
  * used for compiling and for runClient, but are not published as dependencies.
+ *
+ * PolyglotTooltip 1.7.10 needs NotEnoughItems (GTNH) at runtime, so NEI and
+ * CodeChickenCore are added to runClient only.
  */
 dependencies {
     devOnlyNonPublishable(rfg.deobf("curse.maven:hbms-nuclear-tech-mod-235439:8048097"))
     devOnlyNonPublishable(rfg.deobf("curse.maven:polyglottooltip-1485078:7971504"))
+
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:CodeChickenCore:1.4.12:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.8.82-GTNH:dev")
 }
